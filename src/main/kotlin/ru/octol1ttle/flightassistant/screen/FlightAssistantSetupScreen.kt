@@ -190,8 +190,16 @@ class FlightAssistantSetupScreen : FABaseScreen(null, Component.translatable("me
     }
 
 //? if >=26.2 {
+//? if >=26.4 {
+    /*override fun extractRenderState(guiGraphics: net.minecraft.client.gui.GuiGraphicsExtractor) {
+*///?} else {
     override fun extractRenderState(guiGraphics: net.minecraft.client.gui.GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+//?}
+//? if >=26.4 {
+        /*super.extractRenderState(guiGraphics)
+*///?} else {
         super.extractRenderState(guiGraphics, mouseX, mouseY, delta)
+//?}
 
         if (saveLoadError) {
             guiGraphics.drawMiddleAlignedString(Component.translatable("menu.flightassistant.fms.error"), this.centerX, this.centerY + 75, ChatFormatting.RED.color!!, true)

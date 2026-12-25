@@ -40,6 +40,7 @@ stonecutter {
         mc("1.21.11", "fabric")
         mc("26.2", "fabric")
         mc("26.3", "fabric")
+        mc("26.4.1", "fabric")
 
         // 26.x ships without obfuscation, so it builds with the non-remapping Loom instead of Modstitch
         mapBuilds { _, node ->

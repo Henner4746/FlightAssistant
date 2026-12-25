@@ -61,12 +61,20 @@ class AutoFlightScreen(parent: Screen) : FABaseScreen(parent, Component.translat
     }
 
 //? if >=26.2 {
+//? if >=26.4 {
+    /*override fun extractRenderState(guiGraphics: net.minecraft.client.gui.GuiGraphicsExtractor) {
+*///?} else {
     override fun extractRenderState(guiGraphics: net.minecraft.client.gui.GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+//?}
         updateButton(flightDirectors, "menu.flightassistant.autoflight.flight_directors", computers.autoflight.flightDirectors)
         updateButton(autoThrust, "menu.flightassistant.autoflight.auto_thrust", computers.autoflight.autoThrust)
         updateButton(autopilot, "menu.flightassistant.autoflight.autopilot", computers.autoflight.autopilot)
 
+//? if >=26.4 {
+        /*super.extractRenderState(guiGraphics)
+*///?} else {
         super.extractRenderState(guiGraphics, mouseX, mouseY, delta)
+//?}
     }
 //?} else {
     /*override fun render(guiGraphics: FAGuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {

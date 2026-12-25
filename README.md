@@ -22,6 +22,7 @@
 
 | Minecraft | Loader |
 |-----------|--------|
+| 26.4.1    | Fabric |
 | 26.3      | Fabric |
 | 26.2      | Fabric |
 
@@ -77,7 +78,7 @@ You need JDK 25. The project uses [Stonecutter](https://stonecutter.kikugie.dev/
 ./gradlew :26.3-fabric:build
 ```
 
-The jar ends up in `versions/26.3-fabric/build/libs/`. Replace `26.3` with `26.2` for the other version.
+The jar ends up in `versions/26.3-fabric/build/libs/`. Replace `26.3` with `26.4.1` or `26.2` for the other versions.
 
 ## Credits and license
 

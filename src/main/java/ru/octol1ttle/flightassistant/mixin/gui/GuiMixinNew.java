@@ -12,6 +12,14 @@ abstract class GuiMixinNew {
         guiGraphics.nextStratum();
     }
 }
+*///?} else if >=26.4 {
+/*@Mixin(net.minecraft.client.gui.Hud.class)
+abstract class GuiMixinNew {
+    @org.spongepowered.asm.mixin.injection.Inject(method = "extractRenderState", at = @org.spongepowered.asm.mixin.injection.At("TAIL"))
+    private void afterExtractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+        ru.octol1ttle.flightassistant.api.util.event.FixedGuiRenderCallback.EVENT.invoker().onRenderGui(guiGraphics, guiGraphics.deltaTracker().getGameTimeDeltaPartialTick(true));
+    }
+}
 *///?} else {
 @Mixin(net.minecraft.client.gui.Hud.class)
 abstract class GuiMixinNew {

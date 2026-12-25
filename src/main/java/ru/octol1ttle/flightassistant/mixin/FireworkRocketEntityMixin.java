@@ -16,6 +16,9 @@ abstract class FireworkRocketEntityMixin {
     @Shadow
     private @Nullable LivingEntity attachedToEntity;
 
+//? if >=26.4 {
+    /*@Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;addDeltaMovement(DDD)V", shift = At.Shift.AFTER))
+*///?} else
     @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V", shift = At.Shift.AFTER))
     private void onFireworkActivation(CallbackInfo ci) {
         if (this.attachedToEntity instanceof LocalPlayer player) {

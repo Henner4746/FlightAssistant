@@ -48,10 +48,18 @@ class DepartureScreen(parent: Screen) : FABaseScreen(parent, Component.translata
     }
 
 //? if >=26.2 {
+//? if >=26.4 {
+    /*override fun extractRenderState(guiGraphics: net.minecraft.client.gui.GuiGraphicsExtractor) {
+*///?} else {
     override fun extractRenderState(guiGraphics: net.minecraft.client.gui.GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+//?}
         discardChanges.active = state != DepartureScreenState.load(computers.plan.departureData)
 
+//? if >=26.4 {
+        /*super.extractRenderState(guiGraphics)
+*///?} else {
         super.extractRenderState(guiGraphics, mouseX, mouseY, delta)
+//?}
     }
 //?} else {
     /*override fun render(guiGraphics: FAGuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {

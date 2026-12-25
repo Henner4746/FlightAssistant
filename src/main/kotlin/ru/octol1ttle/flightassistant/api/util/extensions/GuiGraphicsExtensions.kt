@@ -238,7 +238,11 @@ fun net.minecraft.client.Minecraft.setScreenSafe(screen: net.minecraft.client.gu
 
 //? if >=26.2 {
 fun net.minecraft.client.gui.components.AbstractWidget.renderCompat(guiGraphics: net.minecraft.client.gui.GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+//? if >=26.4 {
+    /*this.extractRenderState(guiGraphics)
+*///?} else {
     this.extractRenderState(guiGraphics, mouseX, mouseY, partialTick)
+//?}
 }
 //?} else {
 /*fun net.minecraft.client.gui.components.AbstractWidget.renderCompat(guiGraphics: FAGuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {

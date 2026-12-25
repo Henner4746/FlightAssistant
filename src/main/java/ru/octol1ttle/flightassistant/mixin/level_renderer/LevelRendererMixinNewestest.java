@@ -5,7 +5,14 @@ import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(LevelRenderer.class)
 abstract class LevelRendererMixinNewestest {
-//? if >=26.3 {
+//? if >=26.4 {
+    /*// 26.4 moved the fog color and sky flag into the camera render state
+    @org.spongepowered.asm.mixin.injection.Inject(method = "render", at = @org.spongepowered.asm.mixin.injection.At("HEAD"))
+    private void onStartRender(com.mojang.blaze3d.resource.GraphicsResourceAllocator graphicsResourceAllocator, boolean renderBlockOutline, net.minecraft.client.renderer.state.level.CameraRenderState cameraState, com.mojang.renderpearl.api.buffers.GpuBufferSlice fogBuffer, boolean consistentDepthRequired, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+        net.minecraft.client.Minecraft minecraft = net.minecraft.client.Minecraft.getInstance();
+        ru.octol1ttle.flightassistant.api.util.event.LevelRenderCallback.EVENT.invoker().onStartRenderLevel(minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(true), minecraft.gameRenderer.mainCamera(), cameraState.projectionMatrix, cameraState.viewRotationMatrix.get3x3(new org.joml.Matrix3f()));
+    }
+*///?} else if >=26.3 {
     // 26.3 no longer passes the delta tracker and frustum matrix; the latter was always cameraState.viewRotationMatrix
     @org.spongepowered.asm.mixin.injection.Inject(method = "render", at = @org.spongepowered.asm.mixin.injection.At("HEAD"))
     private void onStartRender(com.mojang.blaze3d.resource.GraphicsResourceAllocator graphicsResourceAllocator, boolean renderBlockOutline, net.minecraft.client.renderer.state.level.CameraRenderState cameraState, com.mojang.renderpearl.api.buffers.GpuBufferSlice fogBuffer, org.joml.Vector4f fogColor, boolean renderSky, boolean consistentDepthRequired, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {

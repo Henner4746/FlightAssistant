@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "flightassistant_test",
+  "version": "1.0.0",
+  "name": "FlightAssistant Tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "ru.octol1ttle.flightassistant.test.FlightAssistantClientTest"
+    ]
+  },
+  "depends": {
+    "flightassistant": "*"
+  }
+}

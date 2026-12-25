@@ -3,7 +3,7 @@
 plugins {
     kotlin("jvm")
     kotlin("plugin.serialization")
-    id("net.fabricmc.fabric-loom") version "1.17.11"
+    id("net.fabricmc.fabric-loom") version "1.20.2"
     id("me.modmuss50.mod-publish-plugin")
     id("me.fallenbreath.yamlang") version "1.5.0"
 }
@@ -54,9 +54,25 @@ kotlin {
 }
 
 loom {
-    runConfigs.all {
-        ideConfigGenerated(environment == "client")
+    // Not runConfigs.all: the game test run config has no environment yet when it gets added
+    runConfigs.named("client") {
+        ideConfigGenerated(true)
         runDir("../../run")
+    }
+    runConfigs.named("server") {
+        ideConfigGenerated(false)
+        runDir("../../run")
+    }
+}
+
+// Scripted in-game tests: ./gradlew :26.3-fabric:runClientGameTest
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "flightassistant_test"
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
     }
 }
 
