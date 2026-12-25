@@ -4,6 +4,8 @@ Please report bugs on [GitHub](https://github.com/Henner4746/FlightAssistant/iss
 
 - Added support for Minecraft 26.4.1
 - Do a Barrel Roll integration is not available on 26.4.1 yet, because there is no release of that mod for 26.4
+- Fixed the landing thrust of a flight plan being reset to 0% when opening the arrival screen after loading the plan or discarding changes
+- Fixed some takeoff thrust values (53% and 59%) being shown 1% too low after loading a flight plan
 
 ## Changes in 3.2.0
 

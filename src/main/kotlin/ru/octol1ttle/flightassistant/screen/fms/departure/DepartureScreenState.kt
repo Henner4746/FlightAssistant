@@ -1,5 +1,6 @@
 package ru.octol1ttle.flightassistant.screen.fms.departure
 
+import kotlin.math.roundToInt
 import ru.octol1ttle.flightassistant.impl.computer.autoflight.FlightPlanComputer
 
 data class DepartureScreenState(
@@ -14,7 +15,7 @@ data class DepartureScreenState(
 
     companion object {
         fun load(data: FlightPlanComputer.DepartureData): DepartureScreenState {
-            return DepartureScreenState(data.coordinatesX, data.coordinatesZ, data.elevation, (data.takeoffThrust * 100.0f).toInt())
+            return DepartureScreenState(data.coordinatesX, data.coordinatesZ, data.elevation, (data.takeoffThrust * 100.0f).roundToInt())
         }
     }
 }

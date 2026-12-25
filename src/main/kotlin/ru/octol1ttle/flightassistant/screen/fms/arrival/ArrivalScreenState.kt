@@ -1,5 +1,6 @@
 package ru.octol1ttle.flightassistant.screen.fms.arrival
 
+import kotlin.math.roundToInt
 import ru.octol1ttle.flightassistant.impl.computer.autoflight.FlightPlanComputer
 
 data class ArrivalScreenState(
@@ -18,7 +19,7 @@ data class ArrivalScreenState(
 
     companion object {
         fun load(data: FlightPlanComputer.ArrivalData): ArrivalScreenState {
-            return ArrivalScreenState(data.coordinatesX, data.coordinatesZ, data.elevation, (data.landingThrust / 100.0f).toInt(), data.minimums, data.minimumsType, data.goAroundAltitude, data.approachReEntryWaypointIndex)
+            return ArrivalScreenState(data.coordinatesX, data.coordinatesZ, data.elevation, (data.landingThrust * 100.0f).roundToInt(), data.minimums, data.minimumsType, data.goAroundAltitude, data.approachReEntryWaypointIndex)
         }
     }
 }
